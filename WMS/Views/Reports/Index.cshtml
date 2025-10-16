@@ -1,0 +1,120 @@
+@model WMS.Models.ReportsViewModel
+
+@{ ViewData["Title"] = "Relatórios Gerenciais"; }
+
+<h1>Relatórios Gerenciais</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Total de Produtos</h5>
+                <p class="card-text display-4">@Model.TotalProducts</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Total de Movimentações</h5>
+                <p class="card-text display-4">@Model.TotalMovements</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Triagens em Andamento</h5>
+                <p class="card-text display-4">@Model.TotalTriagesInProgress</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>Produtos com Baixo Estoque</h2>
+@if (Model.LowStockProducts != null && Model.LowStockProducts.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>SKU</th>
+                <th>Quantidade</th>
+                <th>Localização</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model.LowStockProducts)
+            {
+                <tr>
+                    <td>@product.Name</td>
+                    <td>@product.SKU</td>
+                    <td>@product.Quantity</td>
+                    <td>@product.Location</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Nenhum produto com baixo estoque.</p>
+}
+
+<h2>Últimas Movimentações</h2>
+@if (Model.RecentMovements != null && Model.RecentMovements.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Tipo</th>
+                <th>Quantidade</th>
+                <th>Data</th>
+                <th>Notas</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movement in Model.RecentMovements)
+            {
+                <tr>
+                    <td>@movement.Product.Name</td>
+                    <td>@movement.Type</td>
+                    <td>@movement.Quantity</td>
+                    <td>@movement.MovementDate</td>
+                    <td>@movement.Notes</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Nenhuma movimentação recente.</p>
+}
+
+<h2>Contagem de Triagens por Etapa</h2>
+@if (Model.TriageStageCounts != null && Model.TriageStageCounts.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Etapa</th>
+                <th>Quantidade</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var entry in Model.TriageStageCounts)
+            {
+                <tr>
+                    <td>@entry.Key</td>
+                    <td>@entry.Value</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Nenhuma triagem em andamento.</p>
+}

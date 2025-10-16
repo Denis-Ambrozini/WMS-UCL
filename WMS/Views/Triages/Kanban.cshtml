@@ -1,0 +1,45 @@
+@model IEnumerable<WMS.Models.Triage>
+
+@{ ViewData["Title"] = "Triagem Kanban"; }
+
+<h1>Triagem Kanban</h1>
+
+<div class="row">
+    @foreach (var stage in Enum.GetValues(typeof(WMS.Models.TriageStage)))
+    {
+        <div class="col-md-3">
+            <div class="card bg-light mb-3">
+                <div class="card-header">@stage</div>
+                <div class="card-body">
+                    @foreach (var triage in Model.Where(t => t.CurrentStage.ToString() == stage.ToString()))
+                    {
+                        <div class="card mb-2">
+                            <div class="card-body">
+                                <h5 class="card-title">@triage.Product.Name (@triage.Product.SKU)</h5>
+                                <p class="card-text">Início: @triage.StartDate.ToShortDateString()</p>
+                                <p class="card-text">Notas: @triage.Notes</p>
+                                <div class="btn-group" role="group">
+                                    @if (stage.ToString() != WMS.Models.TriageStage.Concluido.ToString())
+                                    {
+                                        <form asp-action="MoveStage" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@triage.Id" />
+                                        <input type="hidden" name="nextStage" value="@((int)stage + 1)" />
+                                        <button type="submit" class="btn btn-sm btn-primary">Próxima Etapa</button>
+                                    </form>
+                                    }
+                                    <a asp-action="Details" asp-route-id="@triage.Id" class="btn btn-sm btn-info">Detalhes</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Placeholder for potential drag-and-drop functionality later
+    </script>
+}
